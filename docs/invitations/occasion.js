@@ -16,7 +16,7 @@ const key=tour?'sample-event-'+demoChild:prefix+(eventId&&/^\d+$/.test(eventId)?
 const plural=(n,t,pl=t+'s')=>n+' '+(n===1?t:pl)
 function eventUrl(k){
  const url=new URL(location.href)
- url.searchParams.delete('tour');url.searchParams.set('event',k===prefix?'':k.slice(prefix.length+1))
+ url.searchParams.delete('view');url.searchParams.delete('tour');url.searchParams.set('event',k===prefix?'':k.slice(prefix.length+1))
  return url.href
 }
 async function library(){
@@ -61,7 +61,7 @@ function birthday(){
  return iso(dt)
 }
 function save(){
- d.label=title();d.when=dates();d.step=[1,3,4,10,11].includes(page)?page:11
+ d.venue=get("venue");d.updatedAt=Date.now();d.label=title();d.when=dates();d.step=[1,3,4,10,11].includes(page)?page:11
  if(!db)return
  const design=snapshot();if(design.base instanceof HTMLCanvasElement)design.base=design.base.toDataURL();const obj={...d,design}
  try{const t=db.transaction('events','readwrite')
@@ -419,6 +419,7 @@ root.oninput=e=>{
 }
 root.onchange=e=>{
  const t=e.target
+ if(page===1)d.edited=true
  if(t.id==='occasionType'){chooseOccasion(t.value);screen();if(d.kind==='Custom occasion')id('wtitle').focus()}
  if(t.id==='wrsvp'){d.rsvp=t.checked;screen()}
  if(t.id==='winclude'){amount=t.checked?1000:0;screen()}
@@ -476,6 +477,9 @@ async function init(){
  updateMap();custom=d.custom||''
  }
  }catch{pending=true}
+ const view=new URLSearchParams(location.search).get('view')
+ if(d.published&&view==='manage')page=11
+ if(d.published&&view==='share')page=10
  d.imported=true;refresh();screen();recordPage(true)
 }
 init()

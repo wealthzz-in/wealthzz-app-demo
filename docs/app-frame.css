@@ -42,3 +42,20 @@ body.app dialog:not(.fullCard){max-width:min(calc(100vw - 30px),350px);max-heigh
 }
 @media(max-width:355px){body.app #flow{padding-inline:13px}}
 @media(max-height:490px){body.app .phone nav{padding-block:3px}body.app #dock{position:static}}
+body.app .content>[hidden]{display:none!important}
+#occasions{margin:20px 0}
+#occasions article{padding:16px 0;border-bottom:1px solid #dce6df}
+#occasions a{text-decoration:none;color:#00604c;font-size:13px;font-weight:650}
+#occasions .eventLink{display:block;color:#122d26}
+#occasions strong{font-size:16px;max-width:68%;overflow-wrap:anywhere}
+#occasions .eventLink span{font-size:12px;color:#00614f}
+#occasions small{display:block;font-weight:500;color:#52675f;font-size:12px;margin-top:5px}
+#occasions .eventCounts{display:flex;justify-content:space-between;border-radius:12px;margin:15px 0;background:#eff7f2;padding:12px}
+#occasions .eventCounts small{font-size:11px}
+#occasions b{font-size:19px}
+#occasions article>.row{font-size:13px}
+#occasions article>.row a{padding:9px 0}
+.with-events .account>div:not(.ribbon){width:100%}
+.with-events .account strong{max-width:52%!important}
+.with-events .ribbon{right:-4%;width:52%}
+.with-events .account .cta{min-width:0;gap:7px}

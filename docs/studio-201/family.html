@@ -121,7 +121,7 @@ function hide(){$('.overlay').hidden=true}
 const list=(key,label)=>names.slice(1).map((name,k)=>'<button class="entry" data-'+key+'="'+(k+1)+'">'+circle(k+1)+'<span>'+name+' Shah<small>'+money(total(k+1))+'</small></span><b>'+label+' →</b></button>').join('')
 function manage(){show('Manage family',list('profile','Manage')+'<a class="cta" href="child.html?sibling=4">Add another child →</a>')}
 function profile(i){show(names[i]+' Shah','<p>Account active · Priya Shah, parent</p>'+funds.map((f,k)=>'<div class="entry">'+f+'<b>'+money(values[i][k])+'</b></div>').join('')+'<button class="cta" data-child="'+i+'">View portfolio →</button><button class="link" id="back">Back to family</button>')}
-function action(title,i){if(!i)return show(title+' for whom?',list('target','Select'));select(i);if(title==='Plan occasion'){location.href='../invitations/occasion.html?child='+encodeURIComponent(names[i]);return}show(title+' for '+names[i],'<p>'+names[i]+' Shah is selected. This preview stops before the next screen.</p>')}
+function action(title,i){if(!i)return show(title+' for whom?',list('target','Select'));select(i);if(title==='Plan occasion'){location.href='../invitations/occasion.html?child='+encodeURIComponent(names[i])+'&event='+Date.now();return}show(title+' for '+names[i],'<p>'+names[i]+' Shah is selected. This preview stops before the next screen.</p>')}
 $('#manage').onclick=manage
 $('#invest').onclick=()=>action('Invest',chosen)
 $('#plan').onclick=()=>action('Plan occasion',chosen)
@@ -143,4 +143,4 @@ document.onclick=e=>{
  }
 }
 select(0)
-</script></html>
+</script><script src="events-home.js"></script></html>
