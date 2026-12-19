@@ -396,7 +396,7 @@ function act(e){
  if(!note&&!amount)return warn('Write a blessing or include a gift.')
  if(id('winclude').checked&&(!Number.isSafeInteger(amount)||amount<1))return warn('Choose a positive whole amount.')
  return go(15)
- case 'gift':g.gift={note,amount,split:guestSplit};return go(17)
+ case 'gift':g.gift={note,amount,split:guestSplit,receivedAt:Date.now()};return go(17)
  }
  screen();save()
 }
