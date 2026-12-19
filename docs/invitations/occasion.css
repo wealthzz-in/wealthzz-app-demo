@@ -174,3 +174,19 @@ body.app #flow:has(.stepFooter){min-height:100%;display:flex;flex-direction:colu
 body.app #occasionViewport{scroll-padding-bottom:84px}
 body.app input,body.app select,body.app textarea{font-size:16px}
 @media(max-height:490px){body.app #editing #card{width:180px}}
+#flow .recap{width:100%;display:flex;text-align:left;align-items:center;gap:16px;background:#f4f7f4;border:0;padding:12px;margin:16px 0;border-radius:14px}
+#flow .recap img{width:76px;border-radius:5px}
+#flow .recap strong{display:block;font-size:17px;margin-bottom:5px}
+#flow .recap small{display:block;margin:0}
+#flow .shareAction{padding:17px 2px;font-size:15px;color:#004d40}
+#flow .shareAction small{font-size:12px;font-weight:500}
+#flow .occasionHero{margin:8px 0 3px;padding:15px 17px}
+#flow .occasionHero h1{font-size:20px;margin-bottom:0}
+#flow .paper>a{display:inline-block;padding:10px 14px 10px 0;text-decoration:underline}
+#flow .check{min-height:44px}
+#flow .paper>label input:not([type=checkbox]),#flow .paper>label select{min-height:44px}
+#flow .guestActions{gap:6px}
+body.app #editing #dock button{padding-inline:10px;font-size:13px;flex-shrink:1}
+#flow[data-page="13"] .side{padding-top:14px}
+#flow .stepFooter{padding-top:8px}
+#flow .paper .flex label input{width:100%;min-width:0}

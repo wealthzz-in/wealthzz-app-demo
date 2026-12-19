@@ -1,4 +1,5 @@
 (()=>{
+const shared=location.hash.startsWith('#invite=')
 const root=id('flow'),dock=id('dock'),editor=id('editing')
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})
@@ -29,7 +30,7 @@ async function library(){
   if(cur){
    if(cur.key===prefix||cur.key.startsWith(prefix+'-')){
     const o=cur.value
-    items.push('<a class="line" href="'+esc(eventUrl(cur.key))+'"><span>'+esc(o.label||o.kind)+'<small>'+esc(o.when||'')+'</small></span>'+(o.contacts.some(g=>g.sent)?'Published':'Draft')+' →</a>')
+    items.push('<a class="line" href="'+esc(eventUrl(cur.key))+'"><span>'+esc(o.label||o.kind)+'<small>'+esc(o.when||'')+'</small></span>'+(o.published?'Published':'Draft')+' →</a>')
    }
    cur.continue();return
   }
@@ -60,7 +61,7 @@ function birthday(){
  return iso(dt)
 }
 function save(){
- d.label=title();d.when=dates();d.step=page<=12?page:11
+ d.label=title();d.when=dates();d.step=[1,3,4,10,11].includes(page)?page:11
  if(!db)return
  const design=snapshot();if(design.base instanceof HTMLCanvasElement)design.base=design.base.toDataURL();const obj={...d,design}
  try{const t=db.transaction('events','readwrite')
@@ -69,7 +70,7 @@ function save(){
 }
 function chooseOccasion(k){
  d.kind=k
- const name=k==='Custom occasion'?custom:demoChild+'’s '+k
+ const name=k==='Custom occasion'?'':demoChild+'’s '+k
  id('kind').value=[...id('kind').options].some(o=>o.value===k)?k:'Custom occasion'
  id('title').value=name;d.custom=name
  id('body').value='Join us as we celebrate this special occasion with family and friends.'
@@ -79,11 +80,71 @@ function chooseOccasion(k){
  if(k==='Birthday')id('date').value=birthday()
  render()
 }
-function details(){
- return intro('When and where?',d.kind==='Birthday'?'We’ve suggested '+demoChild+'’s next birthday. Change it to the party date if needed.':'These details appear on the invitation and in your message.')+
- fld('title','Invitation title',title())+'<div class="flex">'+fld('date','Date',get('date'),'date')+fld('time','Time',get('time'),'time')+'</div>'+
- fld('venue','Venue and address',get('venue'))+fld('maps','Google Maps link · optional',get('maps'),'url','placeholder="https://maps.app.goo.gl/…"')+
- check('qr','Include a directions QR on the card',id('qr').checked)+fld('hosts','Hosted by',get('hosts'))+next('Choose a design','continue')
+const kinds=['Birthday','Upanayana','Baptism','Aqiqah','Naming ceremony','Graduation','Family gathering','Custom occasion']
+function create(){
+ return '<div class="occasionHero"><small>Planning for '+esc(demoChild)+'</small><h1>What are we celebrating?</h1></div>'+
+ '<label>Occasion<select id="occasionType">'+kinds.map(k=>'<option '+(k===d.kind?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'+
+ fld('title','Invitation title',get('title'))+
+ '<div class="flex">'+fld('date','Date',get('date'),'date')+fld('time','Time',get('time'),'time')+'</div>'+
+ (d.kind==='Birthday'?'<small class="help">Suggested birthday · Change the date for the celebration.</small>':'')+
+ fld('venue','Venue and address',get('venue'))+fld('maps','Google Maps link · optional',get('maps'),'url','placeholder="Paste a location link"')+
+ (get('maps')?check('qr','Include a directions QR',id('qr').checked):'<div hidden id="qrWrap">'+check('qr','Include a directions QR',false)+'</div>')+
+ next('Choose invitation','continue')
+}
+function share(){
+ const items=[['whatsapp','Share on WhatsApp','Choose a chat or group in WhatsApp'],['go:8','Choose contacts','Send a demo invite to selected households'],['copy','Copy invitation link','Share the guest page anywhere']]
+ return intro('Invite your guests')+
+ '<button class="recap" data-do="enlarge"><img src="'+cardURL+'" alt=""><span><strong>'+esc(title())+'</strong><small>'+esc(dates())+'</small><small>'+esc(get('venue'))+'</small></span></button>'+
+ items.map(([action,t,sub])=>'<button class="line shareAction" data-do="'+action+'"><span><b>'+t+'</b><small>'+sub+'</small></span>↗</button>').join('')+
+ check('rsvp','Allow RSVPs',d.rsvp)+
+ (base||photo?hint('For custom artwork or photos, attach the PNG separately. The guest link includes the event text only.')+b('Save PNG','png'):'')+
+ '<small class="help">Links include the event details as shown. Share with intended guests only.</small>'+next('Manage occasion','go:11')
+}
+function settings(){
+ return intro('Occasion settings')+check('rsvp','Allow RSVPs',d.rsvp)+
+ (d.rsvp?fld('deadline','Reply by · optional',d.deadline,'date','max="'+get('date')+'"'):'')+
+ fld('goal','Private goal in rupees · optional',d.goal,'number','min="1"')+
+ '<h3>Suggested mix · ₹1,000 example</h3><p>Guests can change this split or send a message alone.</p>'+split(d.allocation,1000)+next('Done','done')
+}
+function portableLink(){
+ const publicData={v:1,child:demoChild,rsvp:d.rsvp,deadline:d.deadline,mix:d.allocation,style:mode,
+ text:['title','intro','body','date','time','venue','hosts','maps','font','gold','paper','ink'].map(get),
+ motif:id('motif').selectedIndex,frame:id('frame').checked,qr:id('qr').checked,offset,plain:!!(base||photo)}
+ const url=new URL('occasion.html',location.href)
+ url.searchParams.set('child',demoChild)
+ url.hash='invite='+btoa(Array.from(new TextEncoder().encode(JSON.stringify(publicData)),x=>String.fromCharCode(x)).join(''))
+ return url.href
+}
+function calendar(){
+ const start=get('date').replaceAll('-','')+'T'+get('time').replace(':','')+'00'
+ const end=new Date(Date.parse(get('date')+'T'+get('time')+':00Z')+3600000).toISOString().slice(0,19).replace(/[-:]/g,'')
+ const url=new URL('https://calendar.google.com/calendar/render')
+ url.search=new URLSearchParams({action:'TEMPLATE',text:title(),location:get('venue'),dates:start+'/'+end,ctz:'Asia/Kolkata'})
+ return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url.href)+'">Add to calendar ↗</a>'
+}
+function openShared(){
+ try{
+ const raw=location.hash.slice(8)
+ if(raw.length>32000)throw Error()
+ const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw),x=>x.charCodeAt(0))))
+ if(v.v!==1||!styles[v.style]||!Array.isArray(v.mix)||v.mix.length!==3||v.mix.some(n=>!Number.isInteger(n)||n<0)||v.mix.reduce((a,x)=>a+x,0)!==100)throw Error()
+ choose(v.style)
+ ;['title','intro','body','date','time','venue','hosts','maps','font','gold','paper','ink'].forEach((k,i)=>{id(k).value=String(v.text[i])})
+ id('motif').selectedIndex=v.plain?6:v.motif;id('frame').checked=v.frame;id('qr').checked=v.qr
+ if(!v.plain)for(const [k,o] of Object.entries(v.offset||{})){
+ if(Object.hasOwn(labels,k))offset[k]={x:Number(o.x)||0,y:Number(o.y)||0,z:Math.min(1.8,Math.max(.45,Number(o.z)||1))}
+ }
+ updateMap();refresh()
+ d.rsvp=!!v.rsvp;d.deadline=String(v.deadline||'');d.allocation=v.mix;d.contacts=[{name:'',sent:true}]
+ guestSplit=v.mix.slice();page=13;adults=1;children=0;screen();recordPage(true)
+ }catch{root.innerHTML=hint('This invitation is incomplete. Ask the host to share the full link.')}
+}
+function guestName(){
+ return shared?fld('guest','Your name',d.contacts[0].name,'text','maxlength="60" autocomplete="given-name"'):''
+}
+function returnMessage(g){
+ const msg=[title(),g.name,g.reply,g.reply==='Attending'?plural(g.adults,'adult')+' · '+plural(g.children,'child','children'):'',g.gift?.note].filter(Boolean).join('\n')
+ return hint('This is a preview. Send the reply directly to the host to let them know.')+'<a class="next" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(msg)+'">Reply via WhatsApp</a>'
 }
 function split(arr,sum){
  return '<div id="split">'+mix(arr,sum)+'</div>'+products.map((n,i)=>'<label><span class="dot" style="background:'+colors[i]+'"></span>'+n+'<b style="float:right" id="percent'+i+'">'+arr[i]+'%</b><input type="range" data-split="'+i+'" min="0" max="100" value="'+arr[i]+'"></label>').join('')
@@ -95,26 +156,26 @@ function mix(arr,sum){
 }
 function picker(){
  return intro('Who’s invited?', 'Search sample contacts or add a fictional household. Entries stay on this browser. Only checked contacts will be included.')+
- '<div class="flex">'+b('Import sample contacts','import')+b('+ Add manually','manual')+'</div>'+
+ '<div class="flex">'+'<small>Sample contacts</small>'+b('+ Add manually','manual')+'</div>'+
  (adding?fld('person','Guest name')+fld('number','Indian mobile number','','tel')+b('Add to selection','add','solid'):'')+
  '<div class="chips">'+family.concat(d.extra||[]).map((name,i)=>chip(name,'group:'+i,d.contacts.some(g=>(g.group===name||g.tags?.includes(i))&&!g.sent)&&d.contacts.filter(g=>(g.group===name||g.tags?.includes(i))&&!g.sent).every(g=>g.selected))).join('')+'</div>'+
- b('Save selection as group','groupSave')+searchBox()+'<div class="flex">'+b('Select visible','visible')+b('Clear selection','clear')+'</div><div class="list" id="people"></div>'+next('Review selection','continue')
+ b('Save selection as group','groupSave')+searchBox()+'<div class="flex">'+b('Select visible','visible')+b('Clear selection','clear')+'</div><div class="list" id="people"></div>'+next('Simulate sending','continue')
 }
 function searchBox(){return '<input id="search" type="search" placeholder="Search name or number" aria-label="Search guests" value="'+esc(query)+'">'}
 function matches(g){return (g.name+' '+g.phone).toLowerCase().includes(query.trim().toLowerCase())}
 function people(){
  let html=''
  d.contacts.forEach((g,i)=>{
- if(!matches(g))return
+ if(!matches(g)||page===8&&!g.phone)return
  if(page===8){
- if(!d.imported&&!g.manual&&!g.sent)return
+ 
  html+='<label class="line"><input type="checkbox" data-pick="'+i+'" '+(g.selected||g.sent?'checked':'')+(g.sent?' disabled':'')+'><span><b>'+esc(g.name)+'</b><small>+91 '+esc(g.phone)+'</small></span><small>'+esc(g.sent?'Invited':g.group)+'</small></label>'
  }else if(g.sent&&(filter==='All'||status(g)===filter)){
  html+='<button class="line" data-do="person:'+i+'"><span><b>'+esc(g.name)+'</b><small>'+esc(g.group)+(g.reply==='Attending'?' · '+(g.adults+g.children)+' people':'')+(g.reminded?' · Reminded':'')+'</small></span>'+esc(d.rsvp?status(g):'Invited')+' →</button>'
  }
  })
  id('people').innerHTML=html||hint(page===8&&!d.imported?'Import the fictional address book to start.':'No matching guests.')
- if(page===8)root.querySelector('.next').textContent='Review selection ('+select().length+')'
+ if(page===8)root.querySelector('.next').textContent='Simulate sending ('+select().length+')'
 }
 function dashboard(){
  const list=sent(),yes=list.filter(g=>g.reply==='Attending'),sum=k=>yes.reduce((a,g)=>a+g[k],0)
@@ -125,59 +186,62 @@ function dashboard(){
  (d.rsvp?'<div class="summary">'+states.map((s,i)=>'<button data-do="filter:'+i+'"><b>'+list.filter(g=>status(g)===s).length+'</b>'+s+'</button>').join('')+'</div>':'')+
  '<div class="flex"><h3>Family only</h3>'+b('View blessings','go:16')+'</div>'+line(plural(gifts().length,'blessing'),money(total))+
  (d.goal?line('Private goal',money(+d.goal))+'<progress style="width:100%;accent-color:#00664f" value="'+total+'" max="'+d.goal+'"></progress>':'')+
- next('Preview as a guest','first')+b('Invite more guests','go:8')
+ next('Share again','go:10')+'<div class="flex">'+b('Edit occasion','go:1')+b('Settings','go:5')+b('Guest preview','first')+'</div>'
+}
+function recordReply(){
+ const name=prompt('Name of the guest who replied outside Wealthzz')?.trim()
+ if(!name)return
+ let i=d.contacts.findIndex(g=>g.name.toLowerCase()===name.toLowerCase())
+ if(i<0)i=d.contacts.push({name,group:'Shared link',phone:'',manual:true})-1
+ active=i
+ const guest=d.contacts[i]
+ adults=guest.adults??1;children=guest.children??0;reply=guest.reply||''
+ return go(18)
 }
 function guest(){
  const g=d.contacts[active]
- return intro('Hello, '+g.name.split(' ')[0],get('intro'))+'<h3>'+esc(title())+'</h3><p>'+esc(dates())+'<br>'+esc(get('venue'))+'</p>'+
+ return intro(shared?title():'Hello, '+g.name.split(' ')[0],get('intro'))+(shared?'':'<h3>'+esc(title())+'</h3>')+'<p>'+esc(dates())+'<br>'+esc(get('venue'))+'</p>'+
  (link?'<a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'">Get directions ↗</a>':'')+
- (d.rsvp?'<h3>Will you join us?</h3>'+(d.deadline?'<small>Please respond by '+esc(d.deadline)+'</small>':'')+
+ calendar()+guestName()+(d.rsvp?responseControls(g):'')+'<p>Sending a blessing is optional and separate from attendance.</p>'+b(g.gift?'View your blessing':'Send a blessing','bless','solid')
+}
+function responseControls(g){
+ return '<h3>Will you join us?</h3>'+(d.deadline?'<small>Please respond by '+esc(d.deadline)+'</small>':'')+
  '<div class="chips">'+['Attending','Maybe','Declined'].map((s,i)=>chip(['Attending','Maybe','Can’t attend'][i],'reply:'+i,s===reply)).join('')+'</div>'+
  (reply==='Attending'?['Adults','Children'].map((n,i)=>'<div class="line">'+n+'<div class="counter">'+b('−','minus:'+i,'')+(i?children:adults)+b('+','plus:'+i,'')+'</div></div>').join(''):'')+
- next(g.reply?'Update RSVP':'Send RSVP','rsvp'):'')+
- '<p>Sending a blessing is optional and separate from attendance.</p>'+b(g.gift?'View your blessing':'Send a blessing','bless','solid')
-}
-function opening(){
- return '<div class="occasionHero"><small>Planning for '+esc(demoChild)+'</small><h1>What are we<br>celebrating?</h1><svg aria-hidden="true" viewBox="0 0 150 140">'+Array.from({length:33},(_,i)=>'<path d="M'+(i*3)+' 150C160 '+(105-i*2)+' '+(18+i*4)+' 50 170 '+(i*4-38)+'" fill="none" stroke="#83d7b9" stroke-width=".55"/>').join('')+'</svg></div>'+
- '<div class="tile">'+['Birthday','Upanayana','Baptism','Aqiqah','Naming ceremony','Graduation','Family gathering','Custom occasion'].map((k,i)=>chip(k,'kind:'+k,d.kind===k)).join('')+'</div>'+
- (d.kind==='Custom occasion'?fld('custom','Your occasion title',custom):'')+next('Add occasion details','continue')
+ next(page===18?'Save reply':shared?'Prepare reply':g.reply?'Update RSVP':'Send RSVP','rsvp')
 }
 function content(){
  const g=d.contacts[active]
  switch(page){
- case 1:return opening()
- case 2:return details()
- case 5:return intro('Suggest an investment mix','Guests can change the split or send a message without money.')+'<h3>Example gift · ₹1,000</h3>'+split(d.allocation,1000)+hint('Adjust one slider and the other two rebalance to keep the total at 100%.')+next('Continue','continue')
- case 6:return intro('A goal just for you','Optional. Only the managing adults see this amount and its progress.')+fld('goal','Target in rupees',d.goal,'number','min="1" placeholder="1,00,000"')+next('Continue','continue')+b('Skip this step','skip')
- case 7:return intro('Plan for your guests','Collect one reply per household and count adults and children separately.')+check('rsvp','Request an RSVP',d.rsvp)+(d.rsvp?fld('deadline','Reply by · optional',d.deadline,'date','max="'+get('date')+'"')+hint('Guests can change their answer. The reply date is a reminder, not a lock.'):'')+next('Select guests','continue')
+ case 1:return create()
+ case 5:return settings()
  case 8:return picker()
- case 9:return intro('Ready to publish?',title())+line('When',dates())+line('Venue',get('venue'))+line('New invitations',select().length)+line('RSVP',d.rsvp?'Enabled':'Off')+line('Suggested split',d.allocation.join(' / ')+' %')+hint('Local demo only. Publishing prepares the invitation. No messages are sent.')+b('Review selected names','go:8')+(!d.published?b('Edit invitation','edit'):'')+next(d.published?'Prepare invitations':'Publish demo invitation','continue')
- case 10:return intro('Share invitations','Each household receives its own invitation in this simulation.')+'<div class="hint" style="white-space:pre-wrap">'+esc([get('intro'),title(),dates(),get('venue'),link,get('hosts')].filter(Boolean).join('\n'))+'</div><h3>'+select().length+' selected</h3><div class="list">'+select().map(x=>line(x.name,'•••• '+x.phone.slice(-4))).join('')+'</div>'+next('Simulate sending to '+select().length,'send')
+ case 10:return share()
  case 11:return dashboard()
- case 12:return intro('Guest list',plural(sent().length,'invited household')+'. Tap a name to preview their invitation and edit their response.')+searchBox()+(d.rsvp?'<div class="chips">'+['All',...states].map((s,i)=>chip(s,'filter:'+(i-1),filter===s)).join('')+'</div>':'')+'<div class="list" id="people"></div>'+next('Invite more guests','go:8')+(d.rsvp?b('Remind all awaiting replies','remind'):'')
+ case 12:return intro('Guest list',plural(sent().length,'invited household')+'. Tap a name to preview their invitation and edit their response.')+(d.rsvp?b('+ Record a WhatsApp reply','manualReply'):'')+searchBox()+(d.rsvp?'<div class="chips">'+['All',...states].map((s,i)=>chip(s,'filter:'+(i-1),filter===s)).join('')+'</div>':'')+'<div class="list" id="people"></div>'+next('Invite more guests','go:8')+(d.rsvp?b('Remind all awaiting replies','remind'):'')
  case 13:return guest()
+ case 18:return intro('Record a reply',g.name)+responseControls(g)
  case 14:return intro('A blessing for '+demoChild,'From '+g.name+' · Gifts are optional.')+'<label>Your message<textarea id="wish" rows="3" maxlength="400">'+esc(note)+'</textarea></label>'+check('include','Include an investment gift',amount>0)+(amount?fld('gift','Amount in rupees',amount,'number','min="1"')+'<h3>Choose your split</h3>'+split(guestSplit,amount):'')+next('Review blessing','reviewGift')
  case 15:return intro('Review your blessing','From '+g.name)+hint(esc(note))+(amount?line('Demo gift',money(amount))+products.map((x,i)=>line(x,money(amount*guestSplit[i]/100))).join(''):'')+next('Send demo blessing','gift')+b('Edit blessing','go:14')
  case 16:return intro('Received blessings','Visible only to the managing adults.')+(gifts().map(x=>line(x.name,money(x.gift.amount))+hint(esc(x.gift.note))).join('')||hint('No blessings yet. Open a guest preview to try sending one.'))+next('Back to dashboard','go:11')
- case 17:return intro('Thank you, '+g.name.split(' ')[0],g.gift?'Your blessing is recorded in this preview.':'Your RSVP has been updated.')+(g.reply?line('RSVP',g.reply):'')+(g.gift?hint(esc(g.gift.note))+line('Demo gift',money(g.gift.amount)):'')+next('Back to invitation','go:13')
+ case 17:return (shared?returnMessage(g):'')+intro('Thank you, '+g.name.split(' ')[0],shared?'Check your reply before sharing it.':g.gift?'Your blessing is recorded in this preview.':'Your RSVP has been updated.')+(g.reply?line('RSVP',g.reply):'')+(g.gift?hint(esc(g.gift.note))+line('Demo gift',money(g.gift.amount)):'')+next('Back to invitation','go:13')
  }
 }
 function screen(){
  const edit=page===3||page===4
  root.hidden=edit;editor.hidden=!edit
  if(edit){
- dock.innerHTML=b('← Back','back')+'<small>3.0'+page+' · '+movements[page]+'</small>'+b(page===3?'Next →':'Use this design →','continue','solid')
- editor.append(dock);editor.dataset.stage=page;tab(page===3?0:2);render();return
+ dock.innerHTML=b('← Back','back')+(page===3?b('Edit','customise'):b('Layouts','layouts'))+b('Use this invitation','continue','solid')
+ editor.append(dock);editor.dataset.stage=page;tab(page===3?0:1);render();return
  }
  const guestMode=[13,14,15,17].includes(page)
- const caption=guestMode?'Guest preview':page===16?'Blessings':movements[page]
- const top='<div class="top"><a class="brand" href="'+home+'">wealthzz</a>'+b(guestMode?'Host view':[1,11].includes(page)?'My occasions':sent().length?'Dashboard':'Save & exit',guestMode?'go:11':[1,11].includes(page)?'library':sent().length?'go:11':'exit')+'</div>'
- const bar=page<=10?'<div class="bar">'+Array.from({length:10},(_,i)=>'<i class="'+(i<page?'done':'')+'"></i>').join('')+'</div>':''
- const info='<div class="paper"><div class="flex">'+(page===11?b('← Home','back'):b('← Back','back'))+'<span class="kicker">'+caption+'</span></div>'+bar+content()+'<div role="status" id="err"></div></div>'
- const side='<div class="side '+(page===13?'guest':'')+'"><button type="button" class="enlarge" data-do="enlarge" aria-label="Open full invitation"><img alt="Invitation preview" class="invite" src="'+cardURL+'"></button><small>'+(guestMode?'Tap invitation to enlarge':'Invitation preview · '+esc(demoChild))+'</small></div>'
+ const caption=({1:'Create',5:'Settings',8:'Contacts',10:'Share',11:'Manage',12:'Guests',16:'Blessings',18:'Reply'})[page]||'Guest preview'
+ const top=shared?'':'<div class="top"><a class="brand" href="'+home+'">wealthzz</a>'+b(guestMode?'Host view':[1,11].includes(page)?'My occasions':d.published?'Manage':'Save & exit',guestMode?'go:11':[1,11].includes(page)?'library':d.published?'go:11':'exit')+'</div>'
+ const info='<div class="paper">'+(shared&&page===13?'':'<div class="flex">'+b(page===11?'← Home':'← Back','back')+'<span class="kicker">'+caption+'</span></div>')+content()+'<div role="status" id="err"></div></div>'
+ const side=page===13?'<div class="side guest"><button type="button" class="enlarge" data-do="enlarge" aria-label="Open full invitation"><img alt="Invitation" class="invite" src="'+cardURL+'"></button></div>':''
  root.dataset.page=page
  root.innerHTML=top+'<div class="layout">'+info+side+'</div>'
- if(!guestMode&&page!==1){
+ if(page===11){
   root.querySelector('.paper>.flex').insertAdjacentHTML('beforeend',b('Preview','enlarge'))
  }
  if(page===13){
@@ -187,11 +251,11 @@ function screen(){
   root.append(actions)
  }
  if(page===8||page===12)people()
- if(page<=10){
+ if([1,5,8,10].includes(page)){
  const panel=root.querySelector('.paper')
  const foot=document.createElement('div')
  foot.className='stepFooter'
- if(page===6)foot.append(panel.querySelector('[data-do="skip"]'))
+
  foot.append(panel.querySelector('.next'))
  panel.append(foot)
  }
@@ -216,9 +280,9 @@ function go(n,restoring=false){
  if(!restoring)recordPage();screen();save();id('occasionViewport').scrollTop=0
 }
 function detailsToCard(){
- for(const k of ['title','date','time','hosts','venue','maps'])id(k).value=id('w'+k).value
- id('qr').checked=id('wqr').checked;updateMap();refresh()
- root.querySelector('img').src=cardURL
+ for(const k of ['title','date','time','venue','maps'])id(k).value=id('w'+k).value
+ id('qr').checked=!!get('maps')&&id('wqr').checked
+ updateMap()
 }
 function openGuest(i){
  active=i
@@ -236,37 +300,41 @@ function ready(){
  return ''
 }
 function advance(){
- if(page===1&&d.kind==='Custom occasion'){
- custom=id('wcustom').value.trim()
- if(!custom)return warn('Enter the occasion title.')
- chooseOccasion(d.kind)
+ if(page===8){
+  if(!select().length)return warn('Choose at least one new guest.')
+  select().forEach(g=>{g.sent=true;g.selected=false})
+  return go(11)
  }
- if(page===2){detailsToCard();d.details={title:get("title"),date:get("date"),time:get("time"),venue:get("venue"),maps:get("maps"),hosts:get("hosts")};if(ready())return warn(ready())}
- if(page===4){
- if(base&&d.details){
-  for(const [field,value] of Object.entries(d.details))if(!get(field))id(field).value=value
-  updateMap()
+ if(page===1){
+  detailsToCard();render()
+  if(ready())return warn(ready())
+  d.details=Object.fromEntries(['title','date','time','venue','maps','hosts'].map(k=>[k,get(k)]))
+  return go(3)
  }
- if(ready()){id('notice').textContent=ready();tab(!get('venue')||get('maps')&&!link?3:1);return}
- if(editReturn){editReturn=0;return go(9)}
- }
- if(page===6){
- const n=id('wgoal').value
- if(n&&(!Number.isSafeInteger(+n)||+n<1))return warn('Enter a positive whole amount.')
- d.goal=n
- }
- if(page===7){
- d.deadline=id('wdeadline')?.value||''
- if(d.deadline>get('date'))return warn('Choose a date on or before the occasion.')
- }
- if(page===8&&!select().length)return warn('Choose at least one new guest.')
- if(page===9)d.published=true
- go(page+1)
+ if(base&&d.details)for(const [k,v] of Object.entries(d.details))if(!get(k))id(k).value=v
+ updateMap();render()
+ if(ready()){go(4);id('notice').textContent=ready();return}
+ d.published=true;go(10)
 }
 function act(e){
  const btn=e.target.closest('[data-do]');if(!btn)return
  const [a,arg]=btn.dataset.do.split(':'),i=+arg,g=d.contacts[active]
  switch(a){
+ case 'customise':return go(4)
+ case 'layouts':return go(3)
+ case 'done':
+ if(d.goal&&(!Number.isSafeInteger(+d.goal)||+d.goal<1))return warn('Use a positive whole amount.')
+ if(d.rsvp&&d.deadline>get('date'))return warn('Choose a deadline on or before the occasion.')
+ return go(11)
+ case 'png':return id('save').click()
+ case 'whatsapp':case 'copy':{
+ const url=portableLink()
+ if(a==='copy'){
+  navigator.clipboard?.writeText(url).then(()=>warn('Invitation link copied.')).catch(()=>prompt('Copy invitation link',url))
+  if(!navigator.clipboard)prompt('Copy invitation link',url)
+ }else window.open('https://wa.me/?text='+encodeURIComponent([title(),dates(),get('venue'),link,url].filter(Boolean).join('\n')),'_blank','noopener,noreferrer')
+ return
+ }
  case 'respond':root.querySelector('.paper').scrollIntoView({block:'start'});return
  case 'enlarge':{
  const viewer=document.createElement('dialog')
@@ -278,25 +346,14 @@ function act(e){
  }
  case 'back':
  if(history.state?.occasion===key&&history.state.depth>0&&page!==11){history.back();return}
- if(page===1){save();location.href=home;return}
- if(page===11){location.href=home;return}
- if(page===8&&sent().length)return go(11)
- if(page===13)return go(12)
- if(page===17)return go(13)
- if(page===16)return go(11)
- return go(page-1)
+ if(page===1||page===11){save();location.href=home;return}
+ return go(({3:1,4:3,5:11,8:10,10:3,12:11,13:12,14:13,15:14,16:11,17:13})[page]||1)
  case 'library':return library()
  case 'closeLibrary':return screen()
  case 'newEvent':location.href=eventUrl(prefix+'-'+Date.now());return
- case 'exit':if(page===2)detailsToCard();save();location.href=home;return
+ case 'exit':save();location.href=home;return
  case 'go':return go(i)
- case 'kind':
- if(arg!==d.kind){custom='';chooseOccasion(arg);refresh()}
- break
  case 'continue':return advance()
- case 'edit':editReturn=9;return go(4)
- case 'skip':d.goal='';return go(7)
- case 'import':d.imported=true;break
  case 'manual':adding=!adding;break
  case 'add':{
  const name=id('wperson').value.trim(),phone=id('wnumber').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'')
@@ -317,12 +374,9 @@ function act(e){
  }
  case 'visible':d.contacts.filter(g=>!g.sent&&(d.imported||g.manual)&&matches(g)).forEach(g=>g.selected=true);break
  case 'clear':select().forEach(g=>g.selected=false);break
- case 'send':
- if(!select().length)return warn('Choose at least one guest.')
- select().forEach(g=>{g.sent=true;g.selected=false});return go(11)
  case 'filter':filter=states[i]||'All';if(page!==12)return go(12);break
  case 'person':return openGuest(i)
- case 'first':return openGuest(d.contacts.findIndex(x=>x.sent&&!x.reply)>=0?d.contacts.findIndex(x=>x.sent&&!x.reply):d.contacts.findIndex(x=>x.sent))
+ case 'first':if(!sent().length)return window.open(portableLink(),'_blank','noopener,noreferrer');return openGuest(d.contacts.findIndex(x=>x.sent&&!x.reply)>=0?d.contacts.findIndex(x=>x.sent&&!x.reply):d.contacts.findIndex(x=>x.sent))
  case 'remind':{
  const group=sent().filter(g=>!g.reply&&!g.reminded)
  group.forEach(g=>g.reminded=true);save();people();return warn(group.length+' reminders simulated.')
@@ -330,11 +384,13 @@ function act(e){
  case 'reply':reply=states[i];break
  case 'plus':if(i)children++;else adults++;break
  case 'minus':if(i)children=Math.max(0,children-1);else adults=Math.max(0,adults-1);break
+ case 'manualReply':return recordReply()
  case 'rsvp':
+ if(shared&&!g.name.trim())return warn('Enter your name to reply.')
  if(!reply)return warn('Select your response.')
  if(reply==='Attending'&&!adults&&!children)return warn('Add at least one person.')
- Object.assign(g,{reply,adults,children});return go(17)
- case 'bless':return go(g.gift?17:14)
+ Object.assign(g,{reply,adults,children,sent:true});return go(page===18?11:17)
+ case 'bless':if(shared&&!g.name.trim())return warn('Enter your name before sending a blessing.');return go(g.gift?17:14)
  case 'reviewGift':
  note=id('wish').value.trim()
  if(!note&&!amount)return warn('Write a blessing or include a gift.')
@@ -345,14 +401,12 @@ function act(e){
  screen();save()
 }
 root.onclick=dock.onclick=act
+id('blank').addEventListener('click',()=>{if(page===3)go(4)})
 root.oninput=e=>{
  const t=e.target
- if(t.id==='wcustom'){custom=t.value;d.custom=custom;id('title').value=custom;clearTimeout(redraw);redraw=setTimeout(()=>{if(page===1){refresh();root.querySelector('img').src=cardURL}},140)}
  if(t.id==='search'){query=t.value;people();return}
- if(page===2){
-  for(const k of ['title','date','time','hosts','venue','maps'])id(k).value=id('w'+k).value
-  clearTimeout(redraw);redraw=setTimeout(()=>{if(page===2)detailsToCard()},130);return
- }
+ if(t.id==='wguest')d.contacts[0].name=t.value
+ if(page===1&&t.id!=='occasionType'){detailsToCard();if(id('qrWrap'))id('qrWrap').hidden=!get('maps');return}
  if(t.id==='wish')note=t.value
  if(t.id==='wgift'){amount=Number(t.value);id('split').innerHTML=mix(guestSplit,amount)}
  if(t.dataset.split!==undefined){
@@ -365,6 +419,7 @@ root.oninput=e=>{
 }
 root.onchange=e=>{
  const t=e.target
+ if(t.id==='occasionType'){chooseOccasion(t.value);screen();if(d.kind==='Custom occasion')id('wtitle').focus()}
  if(t.id==='wrsvp'){d.rsvp=t.checked;screen()}
  if(t.id==='winclude'){amount=t.checked?1000:0;screen()}
  if(t.dataset.pick!==undefined){d.contacts[+t.dataset.pick].selected=t.checked;const y=id('people').scrollTop;screen();id('people').scrollTop=y}
@@ -378,6 +433,7 @@ id('kind').addEventListener('change',()=>{
 window.addEventListener('pagehide',()=>{if(db&&page<=12)save()})
 async function init(){
  await document.fonts.ready
+ if(shared)return openShared()
  try{
  const req=indexedDB.open('wealthzzOccasions',1)
  req.onupgradeneeded=()=>req.result.createObjectStore('events')
@@ -398,6 +454,7 @@ async function init(){
   save()
  }
  if(!obj&&!tour){
+ chooseOccasion('Birthday')
  const historyReq=db.transaction('events').objectStore('events').openCursor(null,'prev')
  await new Promise(ok=>{historyReq.onsuccess=()=>{
   const cur=historyReq.result
@@ -405,22 +462,24 @@ async function init(){
   if(cur.key===prefix||cur.key.startsWith(prefix+'-')){
    const o=cur.value
    d.extra=o.extra||[]
-   d.contacts=o.contacts.map(({name,phone,group,manual,tags})=>({name,phone,group,manual,tags}))
+   d.contacts=o.contacts.filter(g=>g.phone).map(({name,phone,group,manual,tags})=>({name,phone,group,manual,tags}))
    return ok()
   }
   cur.continue()
  };historyReq.onerror=ok})
  }
  if(obj){
- d=obj;page=d.step
+ d=obj;page=({2:1,6:5,7:5,9:10})[d.step]||d.step
  let s=d.design;if(typeof s.base==="string"){const img=new Image();img.src=s.base;await img.decode();s.base=img}
  ;({fixedArt,mode,photo,base,selected,offset}=s)
  fields.forEach((f,i)=>{if(f.type==='checkbox')f.checked=s.values[i];else f.value=s.values[i]})
  updateMap();custom=d.custom||''
  }
  }catch{pending=true}
- refresh();screen();recordPage(true)
+ d.imported=true;refresh();screen();recordPage(true)
 }
 init()
 })()
+
+
 
