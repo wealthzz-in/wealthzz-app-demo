@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wealthzz · Add a child</title>
+<style>
+@font-face{font-family:Manrope;src:url(../../manrope.woff2);font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#f6f7f3;color:#102c25;font:500 14px Manrope,sans-serif;letter-spacing:-.015em}
+main{width:380px;min-height:764px;background:white;border:6px solid #172521;border-radius:44px;padding:0 20px 27px;margin:16px auto;box-shadow:0 22px 50px #1733211a;display:flex;flex-direction:column;position:relative}
+.row{display:flex;align-items:center;justify-content:space-between}
+.status{height:42px;padding:0 5px;font-size:13px;font-weight:650}
+.status:before{content:'';position:absolute;left:50%;transform:translateX(-50%);height:23px;width:82px;border-radius:24px;background:#14201d}
+button,input{font:inherit;color:inherit;background:none;border:none;padding:0;min-width:0}
+button,a{cursor:pointer;touch-action:manipulation}
+button{transition:background .18s,color .18s}
+button:active{background:#dff5e9}
+header{height:55px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:14px}
+a{display:flex;align-items:center;height:44px;color:inherit}
+h1{font-size:16px;font-weight:650;text-align:center;margin:0}
+.card{position:relative;isolation:isolate;overflow:hidden;background:#004d40;border-radius:15px;color:#fff;padding:18px;height:147px;display:flex;flex-direction:column;justify-content:space-between}
+.card svg{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+.card small{font-size:12px;color:#ccede2}
+.monogram{border:1px solid #91d7ba;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:#d1f5e5;color:#004d40;font-size:17px;font-weight:700}
+#nameView{font-size:21px;font-weight:600;letter-spacing:-.04em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:78%}
+#age{font-size:12px;color:#c0e7da;margin-top:3px}
+form{display:flex;flex-direction:column;flex:1}
+.field{margin-top:24px}
+label,legend{font-size:13px;font-weight:650}
+input{width:100%;font-size:16px;outline:none;height:44px;border-bottom:1px solid #cbd9d4;border-radius:0;transition:border-color .18s}
+input:focus{border-bottom:2px solid #00785c}
+input::placeholder{color:#73857e;font-weight:450}
+.note{font-size:12px;color:#586e65;margin:6px 0 0;line-height:1.55}
+.date{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:12px}
+.date input{font-variant-numeric:tabular-nums}
+fieldset{margin:0;border:none;padding:0;min-width:0}
+legend{padding:0;margin-bottom:12px}
+.choices{display:flex;gap:8px}
+.choices label{flex:1;position:relative;cursor:pointer}
+.choices input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choices span{height:44px;border-radius:9px;border:1px solid #d7e1dc;display:grid;place-items:center;font-weight:550;transition:background .2s}
+.choices input:checked+span{color:#004d40;background:#dff5e9;border-color:#008167;font-weight:700}
+.choices input:focus-visible+span,button:focus-visible,a:focus-visible{outline:2px solid #00785c;outline-offset:3px}
+footer{margin-top:auto;padding-top:15px}
+.primary{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid #004d40;color:#004d40;border-radius:9px;padding:0 16px;height:48px;font-weight:650}
+#error{font-size:12px;color:#a13223;margin:0 0 10px}
+footer .note{text-align:center;margin:10px 0 0}
+dialog{border:0;border-radius:18px;width:min(335px,92vw);padding:23px;color:#102c25}
+dialog::backdrop{background:#00271d59}
+h2{margin:0 0 16px;font-size:18px}
+dl{margin:0 0 18px}dt{color:#527068;font-size:12px}dd{margin:3px 0 14px;overflow-wrap:anywhere;font-weight:650}
+dialog p{margin-bottom:20px!important}
+@media(prefers-reduced-motion:no-preference){.card svg{animation:unfold .85s ease-out}@keyframes unfold{from{opacity:0;transform:translateX(14px)}}}
+@media(max-width:480px){body{background:white}main{width:min(100%,400px);border:0;border-radius:0;margin:0;box-shadow:none;min-height:100dvh;padding-bottom:max(19px,env(safe-area-inset-bottom))}}
+@media(max-height:735px){.field{margin-top:16px}.card{height:127px}header{height:46px;margin-bottom:8px}.status{height:34px}}
+</style>
+<link rel="stylesheet" href="../app-frame.css"><body class="app"><main class="childScreen">
+<div class="row status">9:41<svg width="58" height="14" viewBox="0 0 58 14" fill="currentColor"><path d="M0 12V9h3v3zm4 0V7h3v5zm4 0V5h3v7zm4 0V2h3v10zM19 5Q26-2 33 5L31 7Q26 2 21 7ZM22 8Q26 4 30 8L26 12Z"/><rect x="37" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="39" y="4" width="15" height="6" rx="1"/></svg></div>
+<header><a href="home.html" aria-label="Back to Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Add a child</h1></header>
+<div class="card">
+<svg aria-hidden="true" viewBox="0 0 330 147" preserveAspectRatio="none" id="art"></svg>
+<div class="row"><small>Family account</small><div class="monogram" id="initials">W</div></div>
+<div><div id="nameView">Your child’s profile</div><div id="age">Add their details below</div></div>
+</div>
+<form novalidate autocomplete="off">
+<div class="field"><label for="child">Child’s full name</label><input id="child" maxlength="100" placeholder="Enter full name" enterkeyhint="next"><p class="note">Use the name on their official document.</p></div>
+<fieldset class="field"><legend>Date of birth</legend><div class="date">
+<input aria-label="Day" placeholder="DD" inputmode="numeric" maxlength="2">
+<input aria-label="Month" placeholder="MM" inputmode="numeric" maxlength="2">
+<input aria-label="Year" placeholder="YYYY" inputmode="numeric" maxlength="4">
+</div></fieldset>
+<fieldset class="field"><legend>Your relationship to the child</legend><div class="choices">
+<label><input name="role" value="Mother" type="radio"><span>Mother</span></label>
+<label><input name="role" value="Father" type="radio"><span>Father</span></label>
+<label><input name="role" value="Guardian" type="radio"><span>Guardian</span></label>
+</div></fieldset>
+<footer><p id="error" role="alert"></p><button class="primary">Review details <svg width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 9h18m-6-6 6 6-6 6"/></svg></button><p class="note">Next step · Identity verification</p></footer>
+</form>
+<dialog aria-labelledby="review"><h2 id="review">Review details</h2><dl><dt>Child’s name</dt><dd></dd><dt>Date of birth</dt><dd></dd><dt>Your relationship</dt><dd></dd></dl><p class="note">Preview only. These details haven’t been saved.</p><a class="primary" href="verify-203.html">Continue to verification →</a><button type="button" style="width:100%;margin-top:14px">Edit details</button></dialog>
+</main>
+<script>
+const sibling=Number(new URLSearchParams(location.search).get('sibling'))
+if(sibling){
+ document.querySelector('header a').href='home.html#ready'
+ document.querySelector('dialog a').href='journey.html?sibling='+sibling+'#start'
+ document.querySelector('dialog p').textContent='Preview only. Verification uses a fictional sibling and assumes the adult is already verified.'
+}
+const $=q=>document.querySelector(q), fields=[...document.querySelectorAll('.date input')]
+const [day,month,year]=fields, child=$('#child'), form=$('form')
+$('#art').innerHTML=Array.from({length:42},(_,i)=>'<path d="M'+(150+i*3)+' 165 C '+(278+i*2)+' '+(128-i*2)+' '+(173+i*3)+' '+(66+i*2)+' 352 '+(i*3-49)+'" fill="none" stroke="#92e7c3" stroke-opacity=".36" stroke-width=".6"/>').join('')
+function birth(){
+ const [d,m,y]=fields.map(f=>Number(f.value))
+ const dt=new Date(y,m-1,d),today=new Date()
+ if(year.value.length!==4||dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d||dt>today)return null
+ const age=today.getFullYear()-y-Number(today.getMonth()<m-1||(today.getMonth()===m-1&&today.getDate()<d))
+ return {dt,age}
+}
+function update(){
+ const name=child.value.trim(),parts=name.split(/\s+/),dob=birth()
+ $('#nameView').textContent=name||'Your child’s profile'
+ $('#initials').textContent=name?(Array.from(parts[0])[0]+(parts.length>1?Array.from(parts.at(-1))[0]:'')).toLocaleUpperCase():'W'
+ $('#age').textContent=dob&&dob.age<18?(dob.age===0?'Under 1 year':dob.age+' year'+(dob.age===1?'':'s')+' old'):name?'Child profile':'Add their details below'
+ $('#error').textContent=''
+}
+fields.forEach((f,i)=>{
+ f.oninput=e=>{
+  f.value=f.value.replace(/\D/g,'')
+  if(f.value.length===2&&i<2&&e.inputType==='insertText')fields[i+1].focus()
+ }
+ f.onblur=()=>{if(f.value&&i<2)f.value=f.value.padStart(2,'0')}
+ f.onkeydown=e=>{if(e.key==='Backspace'&&!f.value&&i)fields[i-1].focus()}
+})
+child.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();day.focus()}}
+form.oninput=update
+function fail(el,msg){$('#error').textContent=msg;el.focus()}
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(!/\p{L}/u.test(child.value))return fail(child,'Enter your child’s full name.')
+ const dob=birth()
+ if(!dob)return fail(fields.find(f=>!f.value)||day,'Enter a valid birth date that isn’t in the future.')
+ if(dob.age>=18)return fail(year,'Child profiles are for people under 18.')
+ if(!form.elements.role.value)return fail($('[name=role]'),'Choose your relationship to the child.')
+ const values=[child.value.trim(),dob.dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),form.elements.role.value]
+ document.querySelectorAll('dd').forEach((el,i)=>el.textContent=values[i])
+ $('dialog').showModal()
+}
+$('dialog button').onclick=()=>$('dialog').close()
+</script><script>
+if(!sibling){child.value='Aarav Shah';day.value='14';month.value='05';year.value='2020';document.querySelector('[value=Mother]').checked=true;update()}
+document.querySelector('.note').textContent='Demo only · Use fictional details. Verification uses sample records.'
+</script></html>

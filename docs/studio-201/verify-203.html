@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wealthzz · 2.03 Verification</title>
+<style>
+@font-face{font-family:Manrope;src:url(../../manrope.woff2);font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:#102c25;font:500 14px Manrope,sans-serif;letter-spacing:-.015em}
+main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:20px}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #007458;outline-offset:2px}
+button:active{opacity:.72}
+h2{font-size:16px;margin:0 0 14px}h2 span{color:#007859;margin-right:10px}
+.phone{background:white;border:5px solid #172521;border-radius:42px;min-height:750px;padding:0 20px 20px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 15px 34px #102c2510}
+.row,.bar,.primary,.step{display:flex;align-items:center;justify-content:space-between}
+.status{height:42px;padding:0 5px;font-size:13px;font-weight:650}
+.status:before{content:'';position:absolute;left:50%;transform:translateX(-50%);height:23px;width:82px;border-radius:24px;background:#14201d}
+.bar{height:52px;margin-bottom:14px;font-size:16px;font-weight:650}
+.bar a,.bar button{width:48px;text-align:right;font-size:13px;color:#006248;height:44px;display:flex;align-items:center}
+.bar button{justify-content:flex-end}
+h3{font-size:21px;font-weight:650;letter-spacing:-.04em;line-height:1.25;margin:8px 0}
+p{font-size:13px;color:#51695f;line-height:1.55;margin:0}
+.card{background:#004d40;color:white;border-radius:15px;padding:18px;position:relative;overflow:hidden;isolation:isolate}
+.card svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.card p{color:#d9f5e7;max-width:80%}
+small{font-size:12px;font-weight:600}
+.card small{color:#c5f4df}
+.list{margin-top:20px}
+.step{width:100%;text-align:left;font-weight:650;font-size:14px;gap:12px;min-height:58px}
+.step span{flex:1}
+.step i{font:400 19px Manrope;color:#537769;width:18px;text-align:center}
+.step b{font-size:12px;display:grid;place-items:center;border:1px solid #d4dfda;border-radius:50%;width:29px;height:29px;background:white}
+.item:first-child b{background:#004d40;color:white;border-color:#004d40}
+.item p{padding:0 4px 12px 41px}
+.item .step[aria-expanded=true] span{color:#007356}
+footer{margin-top:auto;padding-top:22px}
+footer p{text-align:center;font-size:12px;margin-top:10px}
+.primary{width:100%;padding:0 15px;min-height:48px;border-radius:9px;border:1px solid #004d40;color:#004d40;font-weight:650}
+.primary:after{content:'→';font-size:20px;font-weight:400}
+.meter{display:flex;gap:5px;margin:12px 0 25px}
+.meter i{height:4px;border-radius:4px;background:#e2ebe7;flex:1}
+.meter i:first-child{background:#008464}
+.focus .card{padding:21px 18px}
+.focus .primary{border-color:#d1eee2;color:#fff;margin-top:22px}
+.focus .list{margin:12px 0}
+.focus .item{border-bottom:1px solid #e4ebe7}
+.focus .item b{background:#f0f6f2;color:#315348;border:none}
+.label{margin-top:25px;font-size:13px;font-weight:650}
+dialog{width:min(330px,90vw);padding:22px;border:none;border-radius:18px;color:#102c25}
+dialog::backdrop{background:#062f2859}
+dialog .primary{margin-top:20px}
+nav{display:none}
+@media(prefers-reduced-motion:no-preference){.item p,.detail p{animation:appear .2s ease-out}@keyframes appear{from{opacity:0;transform:translateY(3px)}}}
+
+main{display:block;max-width:412px;padding:16px}
+.phone{min-height:764px}
+@media(max-width:480px){main{padding:0;max-width:400px}.phone{border:0;border-radius:0;box-shadow:none;min-height:100dvh}body{background:white}}
+</style>
+<link rel="stylesheet" href="../app-frame.css"><body class="app"><main><div class="phone focus"><div class="row status">9:41<svg width="58" height="14" viewBox="0 0 58 14" fill="currentColor"><path d="M0 12V9h3v3zm4 0V7h3v5zm4 0V5h3v7zm4 0V2h3v10zM19 5Q26-2 33 5L31 7Q26 2 21 7ZM22 8Q26 4 30 8L26 12Z"></path><rect x="37" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor"></rect><rect x="39" y="4" width="15" height="6" rx="1"></rect></svg></div><div class="bar"><a href="child.html" aria-label="Back to child details"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"></path></svg></a>Verification<button data-action="later">Later</button></div><div class="row"><small>Account setup</small><small>Step 1 of 4</small></div><div class="meter"><i></i><i></i><i></i><i></i></div><div class="card"><svg aria-hidden="true" viewBox="0 0 330 147" preserveAspectRatio="none"><path d="M194 165 C 282 128 221 66 352 -49" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M197 165 C 284 126 224 68 352 -46" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M200 165 C 286 124 227 70 352 -43" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M203 165 C 288 122 230 72 352 -40" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M206 165 C 290 120 233 74 352 -37" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M209 165 C 292 118 236 76 352 -34" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M212 165 C 294 116 239 78 352 -31" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M215 165 C 296 114 242 80 352 -28" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M218 165 C 298 112 245 82 352 -25" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M221 165 C 300 110 248 84 352 -22" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M224 165 C 302 108 251 86 352 -19" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M227 165 C 304 106 254 88 352 -16" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M230 165 C 306 104 257 90 352 -13" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M233 165 C 308 102 260 92 352 -10" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M236 165 C 310 100 263 94 352 -7" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M239 165 C 312 98 266 96 352 -4" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M242 165 C 314 96 269 98 352 -1" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M245 165 C 316 94 272 100 352 2" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M248 165 C 318 92 275 102 352 5" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M251 165 C 320 90 278 104 352 8" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M254 165 C 322 88 281 106 352 11" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M257 165 C 324 86 284 108 352 14" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M260 165 C 326 84 287 110 352 17" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M263 165 C 328 82 290 112 352 20" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M266 165 C 330 80 293 114 352 23" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M269 165 C 332 78 296 116 352 26" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M272 165 C 334 76 299 118 352 29" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M275 165 C 336 74 302 120 352 32" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M278 165 C 338 72 305 122 352 35" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M281 165 C 340 70 308 124 352 38" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M284 165 C 342 68 311 126 352 41" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M287 165 C 344 66 314 128 352 44" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M290 165 C 346 64 317 130 352 47" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M293 165 C 348 62 320 132 352 50" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path><path d="M296 165 C 350 60 323 134 352 53" fill="none" stroke="#92e7c3" stroke-opacity=".3" stroke-width=".6"></path></svg><small>Parent or guardian</small><h3>Verify your identity</h3><p>Confirm your name and date of birth using your identity document.</p><button class="primary" data-action="start">Verify my identity</button></div><div class="label">Coming up</div><div class="list"><div class="item"><button class="step" aria-expanded="false"><b>2</b><span>Child’s identity</span><i aria-hidden="true">+</i></button><p hidden="">Confirm your child’s details and your relationship to them.</p></div><div class="item"><button class="step" aria-expanded="false"><b>3</b><span>Bank account</span><i aria-hidden="true">+</i></button><p hidden="">Complete the bank’s account setup for your child.</p></div><div class="item"><button class="step" aria-expanded="false"><b>4</b><span>Investment accounts</span><i aria-hidden="true">+</i></button><p hidden="">Check activation status. Once the required accounts are active, you can invest and create invitations.</p></div></div><footer><p>You can pause and continue from Home.</p></footer></div></main>
+<dialog aria-labelledby="next"><h3 id="next">Your identity</h3><p>The next screen will start parent or guardian verification. This preview doesn’t collect documents.</p><button class="primary">Back to verification</button></dialog>
+<script>
+const steps=document.querySelectorAll('.step')
+steps.forEach((button,i)=>{
+ const text=button.nextElementSibling
+ text.id='detail-'+i
+ button.setAttribute('aria-controls',text.id)
+ button.onclick=()=>{
+  const expand=text.hidden
+  steps.forEach(el=>{
+   const open=el===button&&expand
+   el.setAttribute('aria-expanded',open)
+   el.nextElementSibling.hidden=!open
+   el.querySelector('i').textContent=open?'−':'+'
+  })
+ }
+})
+const dialog=document.querySelector('dialog')
+document.querySelector('[data-action="later"]').onclick=()=>location.href='home.html#resume'
+document.querySelector('[data-action="start"]').onclick=()=>location.href='journey.html#start'
+dialog.querySelector('button').onclick=()=>dialog.close()
+</script></html>

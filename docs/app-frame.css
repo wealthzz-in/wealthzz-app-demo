@@ -1,0 +1,44 @@
+/* All connected parent screens use this viewport. Only the content scrolls. */
+:root{--shell-width:380px;--shell-height:min(844px,calc(100dvh - 32px));--edge:6px;--curve:44px;--gap:16px;--status:42px;--inset:0px;--column:100%}
+@media(max-width:600px),(pointer:coarse){
+ :root{--shell-width:100%;--shell-height:100dvh;--edge:0px;--curve:0px;--gap:0px;--status:0px;--inset:env(safe-area-inset-bottom,0px);--column:540px}
+}
+html:has(body.app){background:#f6f7f3;overflow:hidden;height:100%}
+body.app{box-sizing:border-box;width:var(--shell-width);height:var(--shell-height);min-height:0;max-width:none;margin:var(--gap) auto;padding:0;border:var(--edge) solid #172521;border-radius:var(--curve);display:block;overflow:hidden;position:relative;background:white;color:#102c25;box-shadow:0 15px 40px #14281e16}
+body.app>main,body.app .stage,body.app .phone,body.app #occasionViewport{box-sizing:border-box;position:relative;top:auto;width:100%;max-width:var(--column);height:100%;min-height:0;margin:0 auto;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+body.app>main:not(.childScreen){display:block;padding:0}
+body.app .stage{display:block}
+body.app .phone,body.app main.childScreen,body.app #occasionViewport{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:calc(20px + var(--inset))}
+body.app .phone::-webkit-scrollbar,body.app main.childScreen::-webkit-scrollbar,body.app #occasionViewport::-webkit-scrollbar{display:none}
+body.app .status{height:var(--status);flex:none;position:relative;line-height:1}
+body.app .status:before{top:9px}
+body.app .phone:has(.content){display:flex;flex-direction:column;padding:0;overflow:hidden}
+body.app .phone .content{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:18px}
+body.app .phone nav{position:relative;bottom:auto;flex:none;padding:8px 10px calc(23px + var(--inset))}
+body.app .phone nav button{min-height:40px}
+body.app .phone>.bar,body.app main.childScreen>header,body.app main.childScreen>.card{flex:none}
+body.app .phone>.status,body.app main.childScreen>.status{flex:none}
+body.app>.status{display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:650 13px M, sans-serif}
+body.app>.status:before{content:'';position:absolute;left:50%;transform:translateX(-50%);height:23px;width:82px;border-radius:24px;background:#14201d}
+body.app #occasionViewport{height:calc(100% - var(--status));padding:0}
+body.app #flow,body.app #editing{max-width:none;border-radius:0;margin:0}
+body.app #flow{padding-bottom:calc(22px + var(--inset))}
+body.app #flow .top{height:47px;margin:0}
+body.app #flow .paper{padding:0}
+body.app #dock{border-radius:0}
+body.app #flow[data-page="13"]{padding-bottom:0;min-height:100%}
+body.app #flow .guestActions{position:sticky;bottom:0;max-width:100%;margin:0;padding-inline:0}
+body.app #flow .list{max-height:none}
+body.app #editing #card{width:min(100%,300px,calc(var(--shell-height)*.34))}
+body.app #editing .preview{width:100%}
+body.app #editing #tools{flex-wrap:wrap}
+body.app dialog:not(.fullCard){max-width:min(calc(100vw - 30px),350px);max-height:calc(var(--shell-height) - 42px);overflow:auto}
+@media(max-width:600px),(pointer:coarse){
+ body.app{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);box-shadow:none}
+ body.app .status{display:none}
+ body.app .phone .content{padding-top:16px}
+ body.app .phone nav{padding-bottom:calc(12px + var(--inset))}
+ body.app nav:after{display:none}
+}
+@media(max-width:355px){body.app #flow{padding-inline:13px}}
+@media(max-height:490px){body.app .phone nav{padding-block:3px}body.app #dock{position:static}}

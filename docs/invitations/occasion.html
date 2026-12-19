@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wealthzz · Occasions</title>
+<style>
+@font-face{font-family:M;src:url(../../manrope.woff2)}@font-face{font-family:F;src:url(../../fraunces.woff2)}@font-face{font-family:I;src:url(../../marketing/instrument-serif.woff2)}@font-face{font-family:C;src:url(../../marketing/caveat.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#13352e;font:550 14px M,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer}button{background:white;border:1px solid #ced9d2;padding:10px 14px;border-radius:9px;transition:background .16s}button:hover{background:#edf6f0}button:active{transform:scale(.98)}button:disabled{opacity:.4;cursor:default}.solid{color:white;background:#004d40;border-color:#004d40}.solid:hover{background:#006854}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:14px 4vw;background:white;border-bottom:1px solid #dee4de}header strong{font-size:22px;font-weight:850;letter-spacing:-1.3px}header span{margin-left:15px;border-left:1px solid #ccd9d2;padding-left:15px;font-weight:550;letter-spacing:0;font-size:14px}
+main{max-width:1120px;margin:auto;display:grid;grid-template-columns:46% 1fr;gap:6%;padding:26px 32px}.studio{background:white;border-radius:18px;padding:20px 23px;align-self:start}nav{border-bottom:1px solid #e1e6e3;margin-bottom:20px}nav button{padding:8px 2px 13px;border:0;border-bottom:2px solid transparent;border-radius:0;font-weight:650}nav .active{border-color:#00624f;color:#00624f}
+h2{font-size:19px;letter-spacing:-.6px;margin:0 0 7px}p,small{font-size:12px;color:#536960;line-height:1.55;margin:6px 0 13px}label{display:block;font-size:13px;margin:14px 0 0}input,select,textarea{display:block;border:1px solid #d2ddd6;border-radius:8px;width:100%;padding:10px;margin-top:6px;background:white;min-width:0}textarea{resize:vertical}input[type=range],input[type=checkbox]{accent-color:#00644d}input[type=checkbox]{width:auto;display:inline;margin-right:8px}.row label{flex:1;min-width:0}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:14px 0 22px}#gallery button{padding:4px;border:1px solid transparent;font-size:12px}#gallery button.active{border-color:#00765a;background:#edf8f3}#gallery canvas{display:block;width:100%;margin-bottom:6px;border-radius:4px;box-shadow:0 1px 6px #132e2414}
+#palette{display:flex;gap:9px;margin:12px 0}#palette button{border-radius:50%;width:32px;height:32px;padding:0}#palette .active{outline:2px solid #005a43;outline-offset:2px}
+.preview{position:sticky;top:15px;align-self:start;display:grid;justify-items:center;gap:12px}.preview>.row{width:100%;font-size:12px}.preview button{font-size:12px;padding:7px 10px}
+#card{width:min(100%,calc((100dvh - 218px)*.7143));min-width:min(315px,100%);box-shadow:0 14px 32px #283f311c,0 1px 3px #0001;touch-action:none;cursor:grab}#card:active{cursor:grabbing}
+#tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}#tools select{width:125px;margin:0;padding:6px;font-size:12px}#tools input{width:105px;padding:0;margin:0}#tools output{font-size:12px;min-width:37px}#notice{min-height:20px;text-align:center;margin:0;color:#82452b}
+dialog{border:none;width:min(94%,410px);padding:18px;border-radius:20px;color:inherit}dialog::backdrop{background:#06282399}dialog img{display:block;width:100%;margin:12px auto;max-height:63dvh;object-fit:contain}dialog a{color:#00604c}#message{white-space:pre-line;overflow-wrap:anywhere}a{color:#00604c}#mobile{display:none}
+@media(max-width:800px){main{display:flex;flex-direction:column;padding:12px;gap:14px;max-width:520px}.preview{position:static;order:-1}.studio{width:100%;padding:15px}#card{width:min(76%,320px);min-width:0}header{padding:10px 12px}header span{display:none}header button{font-size:12px;padding:9px}#mobile{display:block}input,textarea,select{font-size:16px}#gallery{gap:9px 4px}nav button{font-size:13px}}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ header button{min-height:42px}
+ .preview{gap:7px}
+ #card{width:min(100%,380px)}
+ #tools{width:100%;gap:6px}
+ #tools select{width:124px;min-height:40px}
+ .preview small{margin:0}
+ .studio{width:100%}
+ dialog{padding:10px;width:98%}
+ dialog img{max-height:none}
+ #message{font-size:15px;line-height:1.55}
+}
+</style>
+<link rel="stylesheet" href="occasion.css"><link rel="stylesheet" href="../app-frame.css"><body class="app"><div class="row status">9:41<svg width="58" height="14" viewBox="0 0 58 14" fill="currentColor"><path d="M0 12V9h3v3zm4 0V7h3v5zm4 0V5h3v7zm4 0V2h3v10zM19 5Q26-2 33 5L31 7Q26 2 21 7ZM22 8Q26 4 30 8L26 12Z"/><rect x="37" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="39" y="4" width="15" height="6" rx="1"/></svg></div><div id="occasionViewport"><div id="flow"></div><div id="editing" hidden><div id="dock"></div><header><strong>wealthzz<span>Invitation studio</span></strong><div class="row"><button id="preview">Guest preview</button><button id="save" class="solid">Save PNG</button></div></header>
+<main><div class="studio"><nav><button class="active">Design</button><button>Occasion</button><button>Artwork</button><button>Venue & QR</button></nav>
+<section><h2>Choose a layout</h2><p>Every layout uses your own words and occasion.</p><div id="gallery"></div>
+<div class="row"><button id="blank">Start blank</button><button id="upload">Upload invitation</button></div><p>JPG, PNG or first page of a PDF</p>
+<label>Colour palette</label><div id="palette"></div>
+<label>Headline font<select id="font"><option value="I">Instrument Serif</option><option value="F">Fraunces</option><option value="M">Manrope</option><option value="C">Caveat</option></select></label></section>
+<section hidden><h2>What are you celebrating?</h2><p>Choose a starting point or write your own title.</p>
+<label>Occasion<select id="kind"><option>Custom occasion</option><option>Upanayana</option><option>Baptism</option><option>Aqiqah</option><option>Naming ceremony</option><option>Birthday</option><option>Graduation</option></select></label>
+<label>Opening line<input id="intro" value="With joy, we invite you to"></label>
+<label>Invitation title<textarea id="title" rows="2">Aarav’s Upanayana</textarea></label>
+<label>Message<textarea id="body" rows="2">Join us with your blessings as Aarav begins a new chapter.</textarea></label>
+<div class="row"><label>Event date<input id="date" type="date"></label><label>Time<input id="time" type="time" value="10:30"></label></div><p id="dateHint"></p>
+<label>Hosts<input id="hosts" value="Priya & Rohan Shah"></label></section>
+<section hidden><h2>Artwork & photography</h2><p>Choose the decoration independently of the occasion.</p><label>Motif<select id="motif"><option>Marigold garland</option><option>Olive branches</option><option>Crescent</option><option>Lotus</option><option>Cross</option><option>Kites</option><option>None</option></select></label>
+<div class="row"><label>Paper<input type="color" id="paper"></label><label>Lettering<input type="color" id="ink"></label><label>Accent<input type="color" id="gold"></label></div>
+<label><input type="checkbox" id="frame" checked>Decorative border</label><br>
+<div class="row"><button id="photo">Add photo</button><button id="remove">Remove photo</button></div><p>A photo starts in the upper part of the card. Drag it to reposition.</p>
+<button id="clear">Remove uploaded invitation</button></section>
+<section hidden><h2>Help guests find the venue</h2><label>Venue and address<textarea id="venue">Rose Hall, Pune</textarea></label>
+<label>Google Maps link<input type="url" id="maps" placeholder="https://maps.app.goo.gl/…"></label><p id="mapHint">Paste the link from Google Maps → Share.</p>
+<label><input id="qr" type="checkbox">Add a directions QR to the card</label><p>The same link is included in the WhatsApp message. Move the QR to a clear area before saving.</p>
+<a hidden id="test" target="_blank" rel="noopener noreferrer">Check directions</a></section>
+<p id="mobile"><button onclick="window.scrollTo(0,0)">See updated card ↑</button></p></div>
+<div class="preview"><div class="row"><b>Live preview</b><div><button id="undo">Undo</button> <button id="reset">Reset positions</button></div></div>
+<canvas id="card" width="1440" height="2016" aria-label="Editable invitation"></canvas>
+<div id="tools"><select id="layer" aria-label="Selected element"></select><input type="range" id="scale" min="45" max="180" aria-label="Element size"><output></output></div>
+<small>Drag an element to move it. Use the slider to resize.</small><p id="notice" role="status"></p></div></main>
+<input id="file" type="file" hidden>
+<dialog><div class="row"><b>Guest preview</b><button id="close">Close</button></div><img alt="Invitation"><div id="message"></div><br><div class="row"><a id="directions" target="_blank" rel="noopener noreferrer">Directions</a><button id="copy">Copy message</button><a hidden id="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><p>Sharing is simulated in the demo.</p></dialog>
+</div></div><script src="qr.js"></script><script src="editor.js"></script><script src="occasion.js"></script></html>

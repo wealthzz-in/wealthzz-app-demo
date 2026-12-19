@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wealthzz · Account setup</title>
+<style>
+@font-face{font-family:Manrope;src:url(../../manrope.woff2);font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:#102c25;font:500 14px Manrope,sans-serif;letter-spacing:-.015em}
+main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:20px}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #007458;outline-offset:2px}
+button:active{opacity:.72}
+h2{font-size:16px;margin:0 0 14px}h2 span{color:#007859;margin-right:10px}
+.phone{background:white;border:5px solid #172521;border-radius:42px;min-height:750px;padding:0 20px 20px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 15px 34px #102c2510}
+.row,.bar,.primary,.step{display:flex;align-items:center;justify-content:space-between}
+.status{height:42px;padding:0 5px;font-size:13px;font-weight:650}
+.status:before{content:'';position:absolute;left:50%;transform:translateX(-50%);height:23px;width:82px;border-radius:24px;background:#14201d}
+.bar{height:52px;margin-bottom:14px;font-size:16px;font-weight:650}
+.bar a,.bar button{width:48px;text-align:right;font-size:13px;color:#006248;height:44px;display:flex;align-items:center}
+.bar button{justify-content:flex-end}
+h3{font-size:21px;font-weight:650;letter-spacing:-.04em;line-height:1.25;margin:8px 0}
+p{font-size:13px;color:#51695f;line-height:1.55;margin:0}
+.card{background:#004d40;color:white;border-radius:15px;padding:18px;position:relative;overflow:hidden;isolation:isolate}
+.card svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.card p{color:#d9f5e7;max-width:80%}
+small{font-size:12px;font-weight:600}
+.card small{color:#c5f4df}
+.list{margin-top:20px}
+.step{width:100%;text-align:left;font-weight:650;font-size:14px;gap:12px;min-height:58px}
+.step span{flex:1}
+.step i{font:400 19px Manrope;color:#537769;width:18px;text-align:center}
+.step b{font-size:12px;display:grid;place-items:center;border:1px solid #d4dfda;border-radius:50%;width:29px;height:29px;background:white}
+.item:first-child b{background:#004d40;color:white;border-color:#004d40}
+.item p{padding:0 4px 12px 41px}
+.item .step[aria-expanded=true] span{color:#007356}
+footer{margin-top:auto;padding-top:22px}
+footer p{text-align:center;font-size:12px;margin-top:10px}
+.primary{width:100%;padding:0 15px;min-height:48px;border-radius:9px;border:1px solid #004d40;color:#004d40;font-weight:650}
+.primary:after{content:'→';font-size:20px;font-weight:400}
+.meter{display:flex;gap:5px;margin:12px 0 25px}
+.meter i{height:4px;border-radius:4px;background:#e2ebe7;flex:1}
+.meter i:first-child{background:#008464}
+.focus .card{padding:21px 18px}
+.focus .primary{border-color:#d1eee2;color:#fff;margin-top:22px}
+.focus .list{margin:12px 0}
+.focus .item{border-bottom:1px solid #e4ebe7}
+.focus .item b{background:#f0f6f2;color:#315348;border:none}
+.label{margin-top:25px;font-size:13px;font-weight:650}
+dialog{width:min(330px,90vw);padding:22px;border:none;border-radius:18px;color:#102c25}
+dialog::backdrop{background:#062f2859}
+dialog .primary{margin-top:20px}
+nav{display:none}
+@media(prefers-reduced-motion:no-preference){.item p,.detail p{animation:appear .2s ease-out}@keyframes appear{from{opacity:0;transform:translateY(3px)}}}
+
+main{display:block;max-width:412px;padding:16px}
+.phone{min-height:764px}
+@media(max-width:480px){main{padding:0;max-width:400px}.phone{border:0;border-radius:0;box-shadow:none;min-height:100dvh}body{background:white}}
+
+.bar #prev{font-size:22px;justify-content:start}
+.bar button[hidden]{display:none}
+#tools,.link{font-size:12px;color:#00674e;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.meter i:first-child,.meter .on{background:#008060}
+.meter{margin:6px 0 20px}
+h1{font-size:22px;line-height:1.28;letter-spacing:-.04em;margin:0 0 8px;font-weight:650}
+section>p:first-of-type{margin-bottom:21px}
+label{display:flex;align-items:center;gap:12px;padding:15px 12px;cursor:pointer;border:1px solid #dce5e0;border-radius:11px;margin:10px 0;font-weight:600;font-size:14px}
+label:has(:checked){background:#eaf8f1;border-color:#00775c}
+label small{display:block;color:#50665e;font-weight:500;margin-top:4px}
+input{width:17px;height:17px;accent-color:#005341;flex:none;margin:0}
+dl{margin:12px 0}dl div,details{border-bottom:1px solid #e1e9e5;padding:15px 0}
+dl div{display:flex;justify-content:space-between;gap:14px;font-size:13px}
+dt{color:#51695f}dd{font-weight:650;text-align:right;max-width:58%;margin:0}
+summary{cursor:pointer;font-weight:600}details p{margin-top:9px}
+.note{background:#f3f6f4;padding:12px 14px;border-radius:10px;margin-top:19px;font-size:12px}
+.portrait{width:146px;height:181px;border:2px dashed #82bda7;border-radius:49%;margin:30px auto;display:grid;place-items:center;background:#effaf5}
+.portrait span{font-size:36px;color:#00674e}
+#jump .link{display:block;font-size:14px;width:100%;text-align:left;padding:12px 0}
+#warn{color:#a13027;margin-bottom:10px}
+.primary:disabled{opacity:.65}
+@media(prefers-reduced-motion:no-preference){section>*{animation:appear .22s ease-out}}
+</style>
+<link rel="stylesheet" href="../app-frame.css"><body class="app"><main><div class="phone">
+<div class="row status">9:41<svg width="58" height="14" viewBox="0 0 58 14" fill="currentColor"><path d="M0 12V9h3v3zm4 0V7h3v5zm4 0V5h3v7zm4 0V2h3v10zM19 5Q26-2 33 5L31 7Q26 2 21 7ZM22 8Q26 4 30 8L26 12Z"></path><rect x="37" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor"></rect><rect x="39" y="4" width="15" height="6" rx="1"></rect></svg></div>
+<div class="bar"><button id="prev" aria-label="Back">←</button><span>Account setup</span><button id="later">Later</button></div>
+<div class="row"><small id="phase"></small><button id="tools">Demo options</button></div>
+<div class="meter"></div>
+<section aria-live="polite"></section>
+<footer><p id="warn" role="alert"></p><button class="primary" id="next"></button><p>Simulation only · No real documents or transactions</p></footer>
+</div></main>
+<dialog><h3>Demo options</h3><p>Explore any step with fictional data. Jumping ahead assumes earlier checks passed.</p><div id="jump"></div><button class="primary" id="close">Return to preview</button></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const phases=['Your identity','Child’s identity','Bank account','Investment accounts']
+const sibling=Number(new URLSearchParams(location.search).get('sibling'))||0
+const sample=['Aarav','Mira','Ishaan','Diya'][sibling]||'Child '+(sibling+1)
+const start=[0,6,9,12],key='wealthzzDemoV1'+(sibling||'')
+let state={page:0},timer
+try{state=JSON.parse(sessionStorage.getItem(key))||state}catch{}
+function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
+const pages=[
+[0,'Verify your identity','Choose how to provide identity details for the parent or guardian.','Continue',()=>choice('source',[['Document wallet','Simulate a DigiLocker handoff'],['Sample documents','Preview a manual document submission']])+note('This walkthrough uses Priya Shah and her child Aarav. No personal information is needed.')],
+[0,()=>manual()?'Select sample documents':'Allow document sharing?',()=>manual()?'Choose the supplied examples. Your device files stay private.':'Preview the request before returning to Wealthzz.','Continue',()=>manual()?check('idproof','Use sample identity and address proof')+check('panproof','Use sample PAN card'):rows([['Requested by','Demo verification partner'],['Purpose','Parent identity check'],['Details','Name, birth date, address and PAN']])+check('consent','Allow this one-time simulated document request')+note('Decline by going back and choosing sample documents.')],
+[0,'Check your PAN','Compare the name on the sample PAN with your identity record.','Confirm match',()=>card('PAN · Sample','Priya Shah','••••• 7421 •')+rows([['Identity record','Priya Shah'],['Date of birth','12 Aug 1990'],['Name match','Matched']])],
+[0,'Review your details','Check the information returned by the demo partner.','Continue',()=>rows([['Full name','Priya Shah'],['Date of birth','12 Aug 1990'],['Address','14 Sample Lane, Pune'],['Mobile','•••••• 0123']])+jumpLink(0,'Choose a different document source')],
+[0,'Face check','A partner may request a live check. This preview uses a sample result.','Simulate face check',()=>'<div class="portrait"><span>PS</span></div>'+note('No camera access or biometric data is used.')],
+[0,'Your identity is verified','The demo identity and PAN checks are complete.','Verify child’s identity',()=>card('Parent or guardian','Priya Shah','Identity matched')+note('Next, confirm the child’s birth date and your relationship.')],
+[1,'Confirm your relationship','Choose the role to preview for this child.','Continue',()=>card('Child profile','Aarav Shah','14 May 2020')+choice('role',[[state.father?'Father':'Mother',adult()],['Legal guardian','Preview a court-appointed guardian']])],
+[1,'Child’s documents','Select sample records to confirm the child’s age and relationship.','Check documents',()=>check('birth','Birth certificate · Aarav Shah')+(guardian()?check('order','Guardianship order · Priya Shah'):check('relation','Parent listed on birth certificate · '+adult()))+note('The demo compares names and dates automatically.')],
+[1,'Review the family link','Check the sample records before bank setup.','Continue to bank setup',()=>rows([['Child','Aarav Shah'],['Birth date','14 May 2020'],['Adult',adult()],['Relationship',state.role||'Mother'],['Documents','Matched']])+jumpLink(6,'Change relationship')],
+[2,'Set up a bank account','Choose a sample account for Aarav. No real bank is contacted.','Continue',()=>choice('bank',[['Link an existing account','Use a sample minor account'],['Open a new account','Preview a partner bank application'],['Try a name mismatch','See how a failed check is handled']])],
+[2,()=>opening()?'Review bank application':'Confirm bank details',()=>opening()?'Review the application before the simulated bank handoff.':'Check the account holder and bank record.','Check account',()=>rows([['Bank','Demo Bank'],['Account holder',state.bank==='Try a name mismatch'?'Aarav Singh':'Aarav Shah'],['Managed by',adult()],['Account type','Minor savings'],['Account',opening()?'To be assigned':'•••• 4832']])+check('bankok',opening()?'Allow the demo bank to use these sample details':'Allow a simulated account ownership check')],
+[2,'Bank account ready','The bank record matches the child’s profile.','Set up investments',()=>card('Demo Bank · Minor savings','Aarav Shah',opening()?'•••• 7316':'•••• 4832')+rows([['Managed by',adult()],['Ownership check','Matched']])],
+[3,'Investment accounts','Review what each partner will set up. This step does not invest money.','Continue',()=>['Fixed deposits','Mutual funds','Digital gold'].map((x,i)=>'<details><summary>'+x+'</summary><p>'+['Preview bank deposit access.','Preview a minor folio managed by '+adult()+'.','Preview a gold partner account. Availability depends on the provider.'][i]+'</p></details>').join('')+note('All three products are assumed eligible in this example.')],
+[3,'Review declarations','Confirm the sample information for the investment partners.','Review activation',()=>rows([['Tax residence','India'],['Source of funds','Family savings'],['Managed by',adult()]])+check('declare','Confirm the sample declarations')+check('share','Allow the simulated partner checks')],
+[3,'Ready to activate?','Review the complete setup before the simulated submission.','Submit demo application',()=>rows([['Parent or guardian',adult()],['Child','Aarav Shah'],['Demo Bank',opening()?'•••• 7316':'•••• 4832'],['Products','3 accounts']])+jumpLink(13,'Review declarations')],
+[3,'Activation in progress','Invitations stay unavailable until every required account is active.','Simulate partner update',()=>rows([['Fixed deposits','Active'],['Mutual funds','Under review'],['Digital gold','Pending']])+note('Demo reference · WZ–02416')],
+[3,'Setup complete','All four stages are complete for this sample family.','Return to Home',()=>card('Family account','Aarav Shah','Ready for occasions')+rows([['Fixed deposits','Active'],['Mutual funds','Active'],['Digital gold','Active']])+note('Occasion planning is now available in the demo. No real accounts were opened.')]
+]
+function adult(){return state.father?'Rohan Shah':'Priya Shah'}
+function guardian(){return state.role==='Legal guardian'}
+function opening(){return state.bank==='Open a new account'}
+function manual(){return state.source==='Sample documents'}
+function rows(r){return '<dl>'+r.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>'}
+function card(a,b,c){return '<div class="card"><small>'+a+'</small><h3>'+b+'</h3><p>'+c+'</p></div>'}
+function note(t){return '<p class="note">'+t+'</p>'}
+function jumpLink(i,t){return '<button class="link" data-page="'+i+'">'+t+'</button>'}
+function check(k,t){return '<label><input type="checkbox" name="'+k+'" '+(state[k]?'checked':'')+'>'+t+'</label>'}
+function choice(k,opts){return opts.map(([a,b])=>'<label><input type="radio" name="'+k+'" value="'+a+'" '+(state[k]===a?'checked':'')+'><span>'+a+'<small>'+b+'</small></span></label>').join('')}
+const text=t=>typeof t==='function'?t():t
+let started=false
+addEventListener('popstate',e=>{if(e.state?.kyc!=null)go(e.state.kyc,true)})
+function go(n,restore=false){
+ clearTimeout(timer)
+ if(sibling&&n===5){location.href='child.html?sibling='+sibling;return}
+ if(n<0){location.href='verify-203.html';return}
+ if(n===17){if(sibling){sessionStorage.setItem('familyCount',Math.max(sibling+1,Number(sessionStorage.getItem('familyCount'))||1));sessionStorage.removeItem('pendingSibling')}location.href='home.html#ready';return}
+ if(sibling)sessionStorage.setItem('pendingSibling',sibling);if(!restore&&n!==state.page&&started)history.pushState({kyc:n},'')
+ else if(!started)history.replaceState({kyc:n},'')
+ started=true
+ state.page=n;save();$('#next').onclick=advance
+ const [phase,title,intro,cta,body]=pages[n]
+ $('#phase').textContent='Step '+(phase+1)+' of 4 · '+phases[phase]
+ $('.meter').innerHTML=phases.map((x,i)=>'<i class="'+(i<=phase?'on':'')+'"></i>').join('')
+ $('section').innerHTML='<h1>'+text(title)+'</h1><p>'+text(intro)+'</p>'+body().replaceAll('Priya Shah',adult()).replace('Priya and',adult().split(' ')[0]+' and').replace('>PS<',state.father?'>RS<':'>PS<')
+ $('#warn').textContent=''
+ if(sibling)$('section').innerHTML=$('section').innerHTML.replaceAll('Aarav',sample).replaceAll('14 May 2020','08 Mar 2022')
+ $('#next').textContent=cta;$('#next').disabled=false
+ $('#later').hidden=n===16
+ window.scrollTo(0,0)
+}
+document.onchange=e=>{
+ const el=e.target
+ if(el.type==='radio'&&state[el.name]!==el.value){
+  const keys=['source','role','bank']
+  const keep=['father',...keys.slice(0,keys.indexOf(el.name))]
+  state=Object.fromEntries(Object.entries(state).filter(([k])=>keep.includes(k)||k==='page'))
+ }
+ state[el.name]=el.type==='checkbox'?el.checked:el.value
+ $('#warn').textContent='';save()
+}
+function advance(){
+ const missing=$('input[type=checkbox]:not(:checked)')||(!$('input[type=radio]:checked')&&$('input[type=radio]'))
+ if(missing){$('#warn').textContent=missing.type==='radio'?'Choose an option to continue.':'Confirm the sample items to continue.';missing.focus();return}
+ const n=state.page
+ if(n===10&&state.bank==='Try a name mismatch'){
+ $('#warn').textContent='The account holder’s name does not match '+sample+' Shah. Choose a different account.'
+ $('#next').textContent='Choose another account'
+ $('#next').onclick=()=>{go(9);$('#next').onclick=advance}
+ return
+}
+if([1,4,7,10,14,15].includes(n)){
+  $('#next').disabled=true;$('#next').textContent='Checking sample records…'
+  timer=setTimeout(()=>go(n+1),650)
+ }else go(n+1)
+}
+$('#next').onclick=advance
+$('#prev').onclick=()=>history.back()
+$('#later').onclick=()=>{clearTimeout(timer);save();location.href=sibling?'home.html#ready':'home.html#resume'}
+$('#tools').onclick=()=>$('dialog').showModal()
+$('#jump').innerHTML=phases.map((x,i)=>jumpLink(start[i],(i+1)+' · '+x)).join('')+jumpLink(15,'View pending activation')+jumpLink(-2,'Restart as father · Rohan')+jumpLink(-1,'Restart as mother · Priya')
+$('#close').onclick=()=>$('dialog').close()
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-page]');if(!b)return
+ $('dialog').close()
+ let n=+b.dataset.page
+ if(n<0){state={father:n===-2};n=0}
+ go(n)
+})
+if(location.hash==='#start'){state={page:sibling?6:0};history.replaceState(null,'',location.href.split('#')[0])}
+go(state.page||0)
+</script></html>
